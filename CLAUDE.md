@@ -29,6 +29,7 @@ Layout applied per managed window count on the primary (widest) display.
 
 - `yabairc` — global settings, space settings, app rules, signal registration
 - `scripts/apply-layout.sh` — layout handler (signal + manual trigger)
+- `scripts/resize-width.sh` — grow/shrink focused window width (manual, temporary; reset by next layout signal)
 - `scripts/single-center.sh` — manual float-center toggle for single window
 - `scripts/center-window.sh` — swap focused ↔ center in 3-window layout
 
