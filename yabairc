@@ -39,6 +39,7 @@ yabai -m rule --add app="^Arc$" title="^$" manage=off layer=below
 yabai -m rule --add app="^zoom\.us$" manage=off
 yabai -m rule --add app="^Docker Desktop$" manage=off
 yabai -m rule --add app="^Calculator$" manage=off
+yabai -m rule --add app="^Shottr$" manage=off
 yabai -m rule --add app="^Finder$" title="^Connect to Server$" manage=off
 yabai -m rule --add app="^Finder$" title="^Connecting to Server$" manage=off
 yabai -m rule --add app="^Finder$" title="^.* Info$" manage=off
