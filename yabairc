@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 
 # global settings
-yabai -m config mouse_follows_focus          on
+yabai -m config mouse_follows_focus          off  # 通常ウィンドウは下の mff-standard ルールで on
 yabai -m config focus_follows_mouse          off
 yabai -m config window_origin_display        default
 yabai -m config window_placement             second_child
@@ -45,6 +45,12 @@ yabai -m rule --add app="^Ice$" manage=off sticky=on
 yabai -m rule --add app="^Activity Monitor$" manage=off sticky=on
 yabai -m rule --add app="^TickTick$" manage=off sticky=on
 yabai -m rule --add app="^Arc$" title="^(Masanao|General|Profiles|Shortcuts|Links|Max|Advanced|Blocked)$" manage=off
+
+# カーソル追従は通常ウィンドウだけ。全体を on にすると、Dia の PiP をクリックした時に
+# フォーカスが左下隅の不可視ウィンドウ (AXSystemDialog) へ移り、カーソルと PiP が飛ぶ。
+# AXSystemDialog にはルールが適用されないため、全体 off + ルールで on にしている。
+yabai -m rule --add label=mff-standard app=".*" mouse_follows_focus=on
+yabai -m rule --apply mff-standard
 
 # Signals for auto-layout
 yabai -m signal --add event=window_created action="~/.config/yabai/scripts/apply-layout.sh"
